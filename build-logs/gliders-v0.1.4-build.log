@@ -1,0 +1,115 @@
+Build log: gliders v0.1.4
+Source: https://github.com/OrangeRosee/gliders/tree/v0.1.4 (commit af556ada24f23a95ec878dcd2bde6890e8f5fda5), downloaded from GitHub into an empty folder
+Started: 2026-12-21 10:42:28 UTC, local Windows PC
+
+$ rustc -vV
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-pc-windows-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+$ cargo -V
+cargo 1.99.1 (5f94df478 2026-08-27)
+
+$ horizon-mod.toml [native]
+id = "gliders"
+version = "0.1.4"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+$ .horizon/sdk/build
+c666da0ce8ba97d5542e9d321d40f9df10455e29
+
+$ cargo check --offline   (empty target folder)
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+     Locking 8 packages to highest Rust 1.99.1 compatible versions
+      Adding bitflags v2.13.2
+      Adding errno v0.3.14
+      Adding horizon-simd v0.1.0 (C:\hzproof\gliders\.horizon\sdk\api\crates\horizon-simd)
+      Adding linux-raw-sys v0.12.1
+      Adding lz4_flex v0.14.2
+      Adding rustix v1.1.6
+      Adding windows-link v0.2.1
+      Adding windows-sys v0.61.2
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling zerocopy v0.8.60
+   Compiling cfg-if v1.0.5
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.26
+   Compiling quote v1.0.47
+   Compiling getrandom v0.2.17
+   Compiling siphasher v1.0.4
+   Compiling rand_core v0.6.4
+   Compiling phf_shared v0.11.3
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.151
+   Compiling serde v1.0.229
+   Compiling syn v3.0.6
+   Compiling libm v0.2.16
+    Checking phf v0.11.3
+    Checking memchr v2.8.3
+    Checking itoa v1.0.18
+    Checking lz4_flex v0.14.2
+    Checking horizon-simd v0.1.0 (C:\hzproof\gliders\.horizon\sdk\api\crates\horizon-simd)
+   Compiling syn v2.0.119
+   Compiling horizon-mod-vocab v0.1.0 (C:\hzproof\gliders\.horizon\sdk\api\crates\horizon-mod-vocab)
+   Compiling serde_derive v1.0.229
+   Compiling bytemuck_derive v1.12.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.8
+    Checking log v0.4.34
+   Compiling horizon-mod-api v0.1.0 (C:\hzproof\gliders\.horizon\sdk\api\crates\horizon-mod-api)
+    Checking bytemuck v1.25.2
+    Checking glam v0.30.10
+   Compiling phf_generator v0.11.3
+   Compiling phf_codegen v0.11.3
+   Compiling unicode_names2_generator v2.0.0
+   Compiling unicode_names2 v2.0.0
+   Compiling horizon-mod-api-macros v0.1.0 (C:\hzproof\gliders\.horizon\sdk\api\crates\horizon-mod-api-macros)
+    Checking horizon-core v0.1.0 (C:\hzproof\gliders\.horizon\sdk\api\crates\horizon-core)
+    Checking horizon-mod-runtime v0.1.0 (C:\hzproof\gliders\.horizon\sdk\api\crates\horizon-mod-runtime)
+    Checking mod-gliders v0.1.4 (C:\hzproof\gliders)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 58.08s
+exit code 0
+
+$ cargo horizon-mod build   (packs the .hmod and compiles the native library against the prebuilt SDK)
+SDK c666da0 (build c666da0ce8ba97d5542e9d321d40f9df10455e29) in .\.horizon/sdk
+Built .\target/horizon-mod\gliders.hmod
+Built native library .\target/horizon-mod/native\c666da0ce8ba\mod_gliders.dll
+Build log: .\target/horizon-mod/native\c666da0ce8ba\build.log
+EXIT=0
+mod_gliders.dll: 1494222 bytes, SHA-256 2a0390d42bf79dde2b1368c866f4d0640cca3244b61091bf11ae6ce9be491db4
+compiler output (build.log): 0 bytes
+
+$ cargo horizon-mod check gliders.hmod
+gliders 0.1.4 (native-mod, format native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c, for 26.3)
+  291289 bytes, SHA-256 776e4cb9df858dd9c18a5306734f51344f34062ad8b136de26680313a32cc401, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+EXIT=0
+
+Finished: 2026-12-21 10:43:58 UTC
+
+The released package does not carry the Cargo.lock that the source tag has. Same folder, built again without that one file:
+
+$ mv Cargo.lock ..
+$ cargo horizon-mod build
+SDK c666da0 (build c666da0ce8ba97d5542e9d321d40f9df10455e29) in .\.horizon/sdk
+Built .\target/horizon-mod\gliders.hmod
+Built native library .\target/horizon-mod/native\c666da0ce8ba\mod_gliders.dll
+Build log: .\target/horizon-mod/native\c666da0ce8ba\build.log
+EXIT=0
+
+$ cargo horizon-mod check gliders.hmod
+gliders 0.1.4 (native-mod, format native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c, for 26.3)
+  288570 bytes, SHA-256 60d2ec40ed9df756d25ca424fdc867576208f701a0f3f1c9b12e0322800f6221, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+EXIT=0
+
+Finished: 2026-12-21 10:44:25 UTC
